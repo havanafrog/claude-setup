@@ -32,6 +32,16 @@ foreach ($p in $plugins) {
 
 Copy-Item "$repoDir\statusline.ps1" "$claudeDir\statusline.ps1" -Force
 
+# Skills written here rather than pulled from a marketplace, so they are copied, not installed.
+$skillsSrc = "$repoDir\skills"
+if (Test-Path $skillsSrc) {
+    New-Item -ItemType Directory -Force "$claudeDir\skills" | Out-Null
+    foreach ($s in Get-ChildItem $skillsSrc -Directory) {
+        Write-Host "skill: $($s.Name)"
+        Copy-Item $s.FullName "$claudeDir\skills\" -Recurse -Force
+    }
+}
+
 # settings.json ships with a placeholder so the repo carries no absolute user path.
 $settings = Get-Content "$repoDir\settings.json" -Raw
 $settings = $settings -replace '__USERPROFILE__', ($env:USERPROFILE -replace '\\', '\\\\')

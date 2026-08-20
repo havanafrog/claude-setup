@@ -12,7 +12,7 @@ cd claude-setup
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-The script adds the three plugin marketplaces, installs the plugins, copies `statusline.ps1` into `~/.claude/`, and writes `settings.json` with your own user path substituted in. An existing `settings.json` is backed up to `settings.json.bak` first.
+The script adds the three plugin marketplaces, installs the plugins, copies `statusline.ps1` and everything under `skills/` into `~/.claude/`, and writes `settings.json` with your own user path substituted in. An existing `settings.json` is backed up to `settings.json.bak` first.
 
 Restart Claude Code afterwards.
 
@@ -23,7 +23,19 @@ Restart Claude Code afterwards.
 | `install.ps1` | Marketplace registration, plugin install, config placement |
 | `settings.json` | Model, enabled plugins, statusline. `__USERPROFILE__` is replaced at install time |
 | `statusline.ps1` | Combined status badge — Claude Code allows only one `statusLine` command, so this fans stdin out to each plugin's own script |
+| `skills/` | Skills written here rather than pulled from a marketplace. Copied into `~/.claude/skills/` at install time |
 | `docs/skills.md` | What each plugin and skill actually does, and when to reach for it |
+
+## Skills in this repo
+
+Not token-saving — these two are here because the point of the repo is bringing a machine up in one command, and they are otherwise unpublished.
+
+| Skill | Does | Needs filling in |
+|---|---|---|
+| `notion-local` | Connects a personal Notion workspace as a local stdio MCP server, with a token that never lands in a config file | Nothing — your own token goes in an env var |
+| `worklog` | `/worklog` writes the current Claude Code session to a Notion database, one row per session, titled `YYYY-MM-DD · session name` | `<PYTHON>`, `<WORKLOG_DIR>`, `<YOUR_DATA_SOURCE_ID>`, `<YOUR_PARENT_PAGE_ID>`, `<YOUR_NOTION_ACCOUNT>` in `skills/worklog/SKILL.md` |
+
+`worklog` is the only one with placeholders: it points at one specific Notion database, and that ID is yours, not mine. `docs/skills.md` says where each value comes from.
 
 ## Plugins
 
