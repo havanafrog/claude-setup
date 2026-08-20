@@ -33,12 +33,18 @@ foreach ($p in $plugins) {
 Copy-Item "$repoDir\statusline.ps1" "$claudeDir\statusline.ps1" -Force
 
 # Skills written here rather than pulled from a marketplace, so they are copied, not installed.
+# A skill that already exists is left alone: worklog carries Notion ids filled in by hand, and
+# overwriting would replace them with this repo's placeholders. Delete the folder to take a new copy.
 $skillsSrc = "$repoDir\skills"
 if (Test-Path $skillsSrc) {
     New-Item -ItemType Directory -Force "$claudeDir\skills" | Out-Null
     foreach ($s in Get-ChildItem $skillsSrc -Directory) {
-        Write-Host "skill: $($s.Name)"
-        Copy-Item $s.FullName "$claudeDir\skills\" -Recurse -Force
+        if (Test-Path "$claudeDir\skills\$($s.Name)") {
+            Write-Host "skill: $($s.Name) — already present, left alone"
+        } else {
+            Write-Host "skill: $($s.Name)"
+            Copy-Item $s.FullName "$claudeDir\skills\" -Recurse
+        }
     }
 }
 

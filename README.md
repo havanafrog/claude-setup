@@ -12,7 +12,7 @@ cd claude-setup
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-The script adds the three plugin marketplaces, installs the plugins, copies `statusline.ps1` and everything under `skills/` into `~/.claude/`, and writes `settings.json` with your own user path substituted in. An existing `settings.json` is backed up to `settings.json.bak` first.
+The script adds the three plugin marketplaces, installs the plugins, copies `statusline.ps1` and everything under `skills/` into `~/.claude/`, and writes `settings.json` with your own user path substituted in. An existing `settings.json` is backed up to `settings.json.bak` first, and a skill you already have is left untouched — delete its folder under `~/.claude/skills/` if you want the copy from here.
 
 Restart Claude Code afterwards.
 
