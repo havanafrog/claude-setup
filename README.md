@@ -24,6 +24,24 @@ Restart Claude Code afterwards.
 | `settings.json` | Model, enabled plugins, statusline. `__USERPROFILE__` is replaced at install time |
 | `statusline.ps1` | Combined status badge — Claude Code allows only one `statusLine` command, so this fans stdin out to each plugin's own script |
 | `docs/skills.md` | What each plugin and skill actually does, and when to reach for it |
+| `tools/token-usage.js` | Sums token usage straight from the session transcripts — see below |
+
+## Token usage
+
+`/cost` covers the current session and `/usage` covers the plan. Neither answers "where did this month go". This does, by reading `~/.claude/projects/**/*.jsonl` directly.
+
+```
+node tools/token-usage.js              # every project
+node tools/token-usage.js <dir>        # one project
+node tools/token-usage.js --sessions   # break down each session
+node tools/token-usage.js --selftest   # built-in check
+```
+
+No dependencies. Reads only, writes nothing.
+
+Two things to know when reading the output. **Cache reads bill at a fraction of plain input**, so the sum is not a cost figure — output and cache write are what move the bill. And a long-lived session re-reads its whole history on every request, so cache reads dwarf everything else the longer a session runs; one session spanning weeks can show hundreds of millions of them.
+
+Retries and sidechain echoes repeat the same `message.id`, so each id is counted once. Skip that and the totals inflate.
 
 ## Plugins
 
