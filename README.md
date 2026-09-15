@@ -22,7 +22,7 @@ Restart Claude Code afterwards.
 |---|---|
 | `install.ps1` | Marketplace registration, plugin install, config placement |
 | `settings.json` | Model, enabled plugins, statusline. `__USERPROFILE__` is replaced at install time |
-| `statusline.ps1` | Combined status badge — Claude Code allows only one `statusLine` command, so this fans stdin out to each plugin's own script |
+| `statusline.ps1` | Combined status badge — context/rate-limit usage row plus each plugin's own badge, since Claude Code allows only one `statusLine` command |
 | `docs/skills.md` | What each plugin and skill actually does, and when to reach for it |
 | `tools/token-usage.js` | Sums token usage straight from the session transcripts — see below |
 
@@ -59,3 +59,4 @@ The first two do not overlap: ponytail shortens what gets written, caveman short
 - The badges render without spaces between them. The caveman and ponytail statusline scripts write straight to the console rather than returning strings, so the wrapper cannot join them. The colors keep them distinguishable.
 - `SUPERPOWERS` is a static badge. That plugin ships no statusline script and has no mode state to report.
 - Plugin cache paths are globbed with `*` in place of the version, so plugin updates do not break the statusline.
+- The usage row (`ctx | 5h | wk`) needs `[Console]::InputEncoding` set to UTF-8 before the first read of stdin. Without it, PS 5.1 decodes Claude Code's JSON in the system ANSI codepage; on a non-English Windows install a Korean (or other non-ASCII) `cwd` can mangle into a stray backslash that breaks `ConvertFrom-Json`, and the whole row silently disappears with no error. If it goes missing again, check `%TEMP%\claude-statusline-debug.log` — the catch block dumps the raw payload and exception there.
